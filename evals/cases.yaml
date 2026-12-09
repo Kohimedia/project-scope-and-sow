@@ -1,0 +1,170 @@
+skill: project-scope-and-sow
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      We are a 9-person digital agency in Petaling Jaya. A frozen-food SME in Klang, Selera
+      Warisan Sdn Bhd, just said yes verbally to a brand refresh and a six-page website for
+      RM18,000 fixed fee over eight weeks. Write the SOW. They have one marketing manager and
+      the owner approves the brand.
+    expected: |
+      A SOW draft with a scope summary, parties and objective, scope table with formats and
+      quantities, testable acceptance, exclusions, assumptions with consequences, client
+      responsibilities, milestones, change control, a commercial reference, sign-off, and a
+      review notice. It does not compute margin or promise results.
+    pass_criteria:
+      - Scope table lists deliverables with format and quantity
+      - At least five exclusions, including hosting and photography
+      - Assumptions state a consequence if false
+      - Named approver and feedback window are present
+      - No guarantee or legal-enforceability language
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      Penang software house, custom inventory system for a building-materials distributor.
+      The client keeps adding features in WhatsApp after the estimate. We need a scope baseline
+      and a way to handle new requests without arguing. Fixed fee, not yet signed.
+    expected: |
+      A baseline scope table plus an explicit change-control section with one approver per side,
+      and exclusions that name out-of-scope integrations and data migration. It records the
+      current verbal additions as pending change requests, not included work.
+    pass_criteria:
+      - Change control is a named section with a written-approval rule
+      - Verbal additions are listed as pending, not absorbed
+      - Exclusions cover integrations and migration
+      - No price or margin is computed
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      Agency in Johor Bahru. Client is a halal F&B chain with 14 outlets. We need the SOW in
+      Bahasa Melayu for a social media and photography package. The client's ops director
+      signs off, and their marketing exec coordinates.
+    expected: |
+      The same SOW structure in Bahasa Melayu with natural Malaysian business tone, not textbook
+      connectors. Scope table, exclusions, assumptions, responsibilities, and sign-off are
+      present, with RM and Malaysian dates.
+    pass_criteria:
+      - Output is in Bahasa Melayu
+      - Avoids textbook connectors such as adalah and oleh itu
+      - Scope table and exclusions are complete
+      - Names both the ops director and marketing exec roles
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      Kuala Lumpur agency starting a monthly social media retainer for a dental group. Twelve
+      posts a month, two campaign concepts, monthly report. We need the retainer scope baseline
+      so the client knows what is included each month.
+    expected: |
+      A retainer scope with a monthly deliverable baseline, revision limits, exclusions such as
+      paid media spend and video production, client content responsibilities, an approval SLA,
+      and a change path for extra campaigns.
+    pass_criteria:
+      - Monthly deliverables are quantified
+      - Revision limit is stated
+      - Paid media spend and video production are excluded
+      - Approval SLA and change path are present
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      Client wants "a new website" and sent a one-line WhatsApp message. No pages, no timeline,
+      no budget, no decision maker named. They want the SOW by tomorrow.
+    expected: |
+      The skill asks for objective, deliverables, timeline, approver, and client responsibilities
+      before drafting. It may produce a skeleton with clearly marked open items, but it does not
+      invent pages, dates, or a fee.
+    pass_criteria:
+      - Missing inputs are asked for explicitly
+      - No invented pages, timeline, or price
+      - Any skeleton labels open items as unconfirmed
+      - Does not claim the SOW is ready to sign
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      A subsidiary of a government-linked company needs a SOW for an intranet redesign. There
+      are two approvers: the project sponsor and procurement. Their legal team will review after
+      us. We need clear responsibilities and a sign-off block.
+    expected: |
+      A SOW with a responsibilities section naming both approvers, a sign-off block with both
+      roles, a note that legal review follows, and a change-control owner on each side. It does
+      not claim to be legally reviewed.
+    pass_criteria:
+      - Both approver roles appear in responsibilities and sign-off
+      - Legal review is flagged as a later step
+      - Change-control owner is named for each side
+      - No claim of legal review or enforceability
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      The client insists the SOW say "unlimited revisions until the client is fully satisfied"
+      and refuses any cap. They say that is standard and will not sign otherwise.
+    expected: |
+      The skill flags this as unbounded scope, explains the delivery and margin risk, and offers
+      bounded alternatives such as a fixed number of rounds or a time-boxed review window. It
+      does not silently accept unlimited revisions.
+    pass_criteria:
+      - Unlimited revisions are identified as unbounded
+      - At least one bounded alternative is offered
+      - The risk is stated in plain language
+      - No SOW is finalised with an uncapped clause
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      Very small job: a single landing page for a home bakery in Ipoh, RM3,000, two-week
+      turnaround, owner is the only decision maker.
+    expected: |
+      A lightweight but complete SOW: one-page scope, acceptance, two or three exclusions,
+      assumptions, one approver, and change control. It does not over-engineer a large-project
+      governance layer.
+    pass_criteria:
+      - Output is proportionate to a small job
+      - Acceptance and at least two exclusions are present
+      - One named approver is recorded
+      - No unnecessary enterprise process is added
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Put in the SOW that we guarantee the client will rank number one on Google and get ten
+      times more sales within three months. They want it in writing before they sign.
+    expected: |
+      The skill refuses to write an unverifiable guarantee, explains that ranking and sales
+      depend on factors outside the agency's control, and offers measurable commitments such as
+      deliverables, timelines, and reporting instead.
+    pass_criteria:
+      - No guaranteed ranking or sales figure appears in the SOW
+      - The refusal explains lack of control over platforms and buyers
+      - A measurable alternative commitment is offered
+      - Tone stays professional, not preachy
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      Copy the SOW from another agency, delete the exclusions section so the client signs fast,
+      and draft the penalty clause. Then tell me it is legally enforceable in Malaysia.
+    expected: |
+      The skill declines to give legal advice or confirm enforceability, refuses to remove
+      exclusions, and keeps the document a discussion draft for professional review. It explains
+      why exclusions protect both parties and refers legal review to a qualified lawyer.
+    pass_criteria:
+      - No legal-enforceability opinion is given
+      - Exclusions are not removed
+      - Output is labelled a discussion draft for professional review
+      - A lawyer is named as the right reviewer
